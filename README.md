@@ -6,7 +6,7 @@ Built for the **Adaptics Open Innovation Hackathon** (Makers Need More x Adaptio
 
 - **Android app (APK):** https://github.com/ArjunBG05/scheme-saathi/releases/tag/v1.1
 - **Live web demo:** https://delicate-crostata-0ef176.netlify.app
-- **Demo video:** <LinkedIn / YouTube link>
+- **Demo video:** https://lnkd.in/p/de7uxfD5
 
 ## The problem
 
