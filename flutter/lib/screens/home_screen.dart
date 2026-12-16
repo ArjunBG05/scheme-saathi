@@ -1,4 +1,4 @@
-// FILE: lib/screens/home_screen.dart
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
@@ -10,6 +10,7 @@ import 'results_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
@@ -26,8 +27,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   bool _busy = false;
   bool _understood = false;
-  String? _banner; // message under the text box
+  String? _banner;
   int _filled = 0;
+
+  // Shown on screen so we can verify which speech locale was selected.
+  String? _voiceLocale;
 
   @override
   void dispose() {
@@ -41,45 +45,83 @@ class _HomeScreenState extends State<HomeScreen> {
 
   String t(String k) => S.t(lang, k);
 
-  TextEditingController _ctrlFor(String key) => _numCtrl.putIfAbsent(key, () => TextEditingController());
+  TextEditingController _ctrlFor(String key) =>
+      _numCtrl.putIfAbsent(key, () => TextEditingController());
 
   // ---------------- voice ----------------
-  Future<String?> _pickLocale() async {
-    final locales = await _speech.locales();
-    final want = lang; // mr / hi / en
-    final matches = locales.where((l) => l.localeId.toLowerCase().startsWith(want)).toList();
-    if (matches.isEmpty) return null;
-    final india = matches.where((l) => l.localeId.toUpperCase().endsWith('_IN') || l.localeId.toUpperCase().endsWith('-IN'));
-    return (india.isNotEmpty ? india.first : matches.first).localeId;
+
+  Future<String> _pickLocale() async {
+    // Chrome commonly uses "mr-IN"; Android commonly uses "mr_IN".
+    final fallback = kIsWeb ? '$lang-IN' : '${lang}_IN';
+
+    try {
+      final locales = await _speech.locales();
+      final matches = locales
+          .where((l) => l.localeId
+              .toLowerCase()
+              .replaceAll('-', '_')
+              .startsWith('${lang}_'))
+          .toList();
+
+      if (matches.isNotEmpty) {
+        final india = matches
+            .where((l) => l.localeId.toUpperCase().endsWith('IN'))
+            .toList();
+
+        return india.isNotEmpty ? india.first.localeId : matches.first.localeId;
+      }
+    } catch (_) {
+      // Use the platform-specific fallback if locale discovery fails.
+    }
+
+    return fallback;
   }
 
   Future<void> _toggleMic() async {
     if (_listening) {
       await _speech.stop();
-      setState(() => _listening = false);
+      if (mounted) {
+        setState(() => _listening = false);
+      }
       return;
     }
+
     if (!_speechReady) {
       try {
         _speechReady = await _speech.initialize(
-          onError: (_) => mounted ? setState(() => _listening = false) : null,
+          onError: (_) {
+            if (mounted) {
+              setState(() => _listening = false);
+            }
+          },
           onStatus: (s) {
-            if ((s == 'done' || s == 'notListening') && mounted) setState(() => _listening = false);
+            if ((s == 'done' || s == 'notListening') && mounted) {
+              setState(() => _listening = false);
+            }
           },
         );
       } catch (_) {
         _speechReady = false;
       }
     }
+
     if (!_speechReady) {
-      if (mounted) setState(() => _banner = t('mic_unavailable'));
+      if (mounted) {
+        setState(() => _banner = t('mic_unavailable'));
+      }
       return;
     }
-    final localeId = await _pickLocale(); // null = device default
+
+    final localeId = await _pickLocale();
+
+    if (!mounted) return;
+
     setState(() {
       _listening = true;
       _banner = null;
+      _voiceLocale = localeId;
     });
+
     await _speech.listen(
       localeId: localeId,
       listenOptions: stt.SpeechListenOptions(partialResults: true),
@@ -91,24 +133,35 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   // ---------------- AI understanding ----------------
+
   Future<void> _understand() async {
-    if (_listening) await _speech.stop();
+    if (_listening) {
+      await _speech.stop();
+    }
+
     setState(() {
       _busy = true;
       _banner = null;
       _listening = false;
     });
+
     final res = await extractProfile(_text.text, lang);
+
     if (!mounted) return;
+
     setState(() {
       _busy = false;
       _understood = true;
       _filled = res.fields.length;
+
       res.fields.forEach((k, v) {
         _profile[k] = v;
         final f = fieldByKey(k);
-        if (f != null && f.isNumber) _ctrlFor(k).text = '$v';
+        if (f != null && f.isNumber) {
+          _ctrlFor(k).text = '$v';
+        }
       });
+
       if (_text.text.trim().isEmpty) {
         _banner = null;
       } else if (res.fields.isEmpty) {
@@ -121,14 +174,23 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _find() {
     final clean = sanitizeProfile(_profile);
-    Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) => ResultsScreen(profile: clean, lang: lang, originalText: _text.text),
-    ));
+
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ResultsScreen(
+          profile: clean,
+          lang: lang,
+          originalText: _text.text,
+        ),
+      ),
+    );
   }
 
   // ---------------- form widgets ----------------
+
   Widget _fieldWidget(FieldDef f) {
     final label = tr(f.label, lang);
+
     if (f.isNumber) {
       return Padding(
         padding: const EdgeInsets.only(bottom: 12),
@@ -147,7 +209,9 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       );
     }
+
     final current = (_profile[f.key] as String?) ?? '';
+
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: InputDecorator(
@@ -158,8 +222,18 @@ class _HomeScreenState extends State<HomeScreen> {
             isDense: true,
             value: current,
             items: [
-              DropdownMenuItem(value: '', child: Text(t('skip'), style: const TextStyle(color: Colors.grey))),
-              for (final o in f.options) DropdownMenuItem(value: o.value, child: Text(tr(o.label, lang))),
+              DropdownMenuItem(
+                value: '',
+                child: Text(
+                  t('skip'),
+                  style: const TextStyle(color: Colors.grey),
+                ),
+              ),
+              for (final o in f.options)
+                DropdownMenuItem(
+                  value: o.value,
+                  child: Text(tr(o.label, lang)),
+                ),
             ],
             onChanged: (v) => setState(() {
               if (v == null || v.isEmpty) {
@@ -177,6 +251,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+
     return Scaffold(
       appBar: AppBar(
         title: Text(t('title')),
@@ -199,7 +274,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   onSelectionChanged: (s) => setState(() => lang = s.first),
                 ),
                 const SizedBox(height: 12),
-                Text(t('tagline'), style: Theme.of(context).textTheme.titleMedium),
+                Text(
+                  t('tagline'),
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
                 if (!AppConfig.isConfigured)
                   Container(
                     margin: const EdgeInsets.only(top: 12),
@@ -208,20 +286,28 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Text(t('setup_needed')),
                   ),
                 const SizedBox(height: 16),
-                Text(t('say_it'), style: const TextStyle(fontWeight: FontWeight.w600)),
+                Text(
+                  t('say_it'),
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
                 const SizedBox(height: 8),
                 TextField(
                   controller: _text,
                   minLines: 3,
                   maxLines: 6,
                   maxLength: 800,
-                  decoration: InputDecoration(hintText: t('hint'), hintMaxLines: 4),
+                  decoration: InputDecoration(
+                    hintText: t('hint'),
+                    hintMaxLines: 4,
+                  ),
                 ),
                 Row(
                   children: [
                     FilledButton.tonalIcon(
                       onPressed: _busy ? null : _toggleMic,
-                      icon: Icon(_listening ? Icons.stop_circle : Icons.mic),
+                      icon: Icon(
+                        _listening ? Icons.stop_circle : Icons.mic,
+                      ),
                       label: Text(_listening ? t('listening') : t('mic')),
                     ),
                     const SizedBox(width: 8),
@@ -229,39 +315,78 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: FilledButton(
                         onPressed: _busy ? null : _understand,
                         child: _busy
-                            ? const SizedBox(height: 18, width: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                            ? const SizedBox(
+                                height: 18,
+                                width: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
                             : Text(t('understand')),
                       ),
                     ),
                   ],
                 ),
+                if (_voiceLocale != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(
+                      'Voice language: $_voiceLocale',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ),
                 if (_banner != null)
-                  Padding(padding: const EdgeInsets.only(top: 8), child: Text(_banner!, style: TextStyle(color: cs.error))),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(
+                      _banner!,
+                      style: TextStyle(color: cs.error),
+                    ),
+                  ),
                 const Divider(height: 32),
-                Text(t('confirm_title'), style: Theme.of(context).textTheme.titleMedium),
+                Text(
+                  t('confirm_title'),
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
                 if (_understood && _filled > 0)
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
-                    child: Text('✓ $_filled ${t('filled_n')}', style: TextStyle(color: cs.primary)),
+                    child: Text(
+                      '✓ $_filled ${t('filled_n')}',
+                      style: TextStyle(color: cs.primary),
+                    ),
                   ),
                 const SizedBox(height: 12),
                 for (final sec in kSections) ...[
                   Padding(
                     padding: const EdgeInsets.only(top: 8, bottom: 8),
-                    child: Text(t('sec_$sec'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                    child: Text(
+                      t('sec_$sec'),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
                   ),
-                  for (final f in kFields.where((f) => f.section == sec)) _fieldWidget(f),
+                  for (final f in kFields.where((f) => f.section == sec))
+                    _fieldWidget(f),
                 ],
                 const SizedBox(height: 8),
                 SizedBox(
                   height: 52,
                   child: FilledButton(
                     onPressed: AppConfig.isConfigured ? _find : null,
-                    child: Text(t('find'), style: const TextStyle(fontSize: 18)),
+                    child: Text(
+                      t('find'),
+                      style: const TextStyle(fontSize: 18),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),
-                Text(t('privacy'), style: Theme.of(context).textTheme.bodySmall),
+                Text(
+                  t('privacy'),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
                 const SizedBox(height: 24),
               ],
             ),
