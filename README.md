@@ -5,7 +5,7 @@ A Marathi-first mobile app that tells people in Maharashtra which government sch
 Built for the **Adaptics Open Innovation Hackathon** (Makers Need More x Adaption) by Arjun B. G. (solo).
 
 - **Android app (APK):** https://github.com/ArjunBG05/scheme-saathi/releases/tag/v1.1
-- **Live web demo:** <your deployed URL>
+- **Live web demo:** https://delicate-crostata-0ef176.netlify.app
 - **Demo video:** <LinkedIn / YouTube link>
 
 ## The problem
