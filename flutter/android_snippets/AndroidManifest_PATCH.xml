@@ -1,0 +1,22 @@
+<!-- FILE: android/app/src/main/AndroidManifest.xml  (already exists; EDIT it, do not replace it)
+
+ 1) Paste these <uses-permission> lines INSIDE <manifest ...>, ABOVE the <application ...> tag.
+ 2) Paste the <queries> block INSIDE <manifest ...>, BELOW </application>
+    (if "flutter create" already made a <queries> block, add the two <intent> items into it instead).
+-->
+
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.RECORD_AUDIO"/>
+<uses-permission android:name="android.permission.BLUETOOTH"/>
+<uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+<uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+
+<queries>
+    <intent>
+        <action android:name="android.speech.RecognitionService"/>
+    </intent>
+    <intent>
+        <action android:name="android.intent.action.VIEW"/>
+        <data android:scheme="https"/>
+    </intent>
+</queries>

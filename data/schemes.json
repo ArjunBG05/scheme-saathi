@@ -1,0 +1,374 @@
+{
+  "last_verified": "2026-12-15",
+  "disclaimer": "Prototype data compiled from official government pages on 15 Dec 2026. Rules and amounts change. Always confirm at the official portal or office before applying.",
+  "schemes": [
+    {
+      "id": "pm_kisan",
+      "name": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
+      "level": "Central",
+      "category": "Agriculture",
+      "benefit": "Income support of Rs 6,000 per year per eligible landholding farmer family, paid as three instalments of Rs 2,000 directly into the bank account.",
+      "apply_url": "https://pmkisan.gov.in",
+      "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1575610",
+      "verified_note": "Exclusions come from the PIB release; the amount and documents come from the official PM-KISAN FAQ. The myScheme page gave no answers. The pmkisan.gov.in site could not be fetched during research, so the apply link is unverified.",
+      "rules": [
+        { "field": "occupation", "op": "=", "value": "farmer" },
+        { "field": "owns_land", "op": "=", "value": "yes" },
+        { "field": "has_bank_account", "op": "=", "value": "yes" },
+        { "field": "family_pays_income_tax", "op": "=", "value": "no" }
+      ],
+      "documents": ["Aadhaar number (or enrolment number)", "Bank account number and IFSC", "Land records", "Mobile number (optional)"],
+      "notes": [
+        "Institutional landholders are not eligible",
+        "Not eligible if a family member is a current or former minister, MP, MLA, MLC, mayor or district panchayat chairperson",
+        "Not eligible if a family member is a serving or retired government employee (Class IV / MTS staff excepted) or a pensioner receiving Rs 10,000 or more per month",
+        "Not eligible if a family member is a registered doctor, engineer, lawyer, chartered accountant or architect"
+      ]
+    },
+    {
+      "id": "ab_pmjay",
+      "name": "Ayushman Bharat PM-JAY",
+      "level": "Central",
+      "category": "Health",
+      "benefit": "Cashless health cover of up to Rs 5,00,000 per family per year for listed secondary and tertiary hospital care.",
+      "apply_url": "https://myscheme.gov.in/schemes/ab-pmjay",
+      "source_url": "https://myscheme.gov.in/schemes/ab-pmjay",
+      "verified_note": "Eligibility depends on the SECC 2011 listing, listed urban occupations or RSBY cards, not on age or income. The BPL question here is only an approximation. The page says no new families can be added in this phase.",
+      "rules": [
+        { "field": "is_bpl", "op": "=", "value": "yes" }
+      ],
+      "documents": ["Aadhaar or other government ID", "Ration card or other family ID"],
+      "notes": [
+        "Your family must be on the SECC 2011 / PM-JAY list; check by name or ration card at the nearest empanelled hospital or Ayushman Mitra desk"
+      ]
+    },
+    {
+      "id": "pmuy",
+      "name": "PM Ujjwala Yojana (PMUY)",
+      "level": "Central",
+      "category": "Women and Child",
+      "benefit": "Deposit-free LPG connection for adult women from poor households, with government support of Rs 2,200 per connection and a free first refill and stove from the oil marketing company.",
+      "apply_url": "https://www.pmuy.gov.in",
+      "source_url": "https://mopng.gov.in/files/marketing/lpg/75L-PMUY-SoP-10102023-(1).pdf",
+      "verified_note": "Criteria come from the Ministry of Petroleum SOP. It says only 'adult woman', so age 18 is our reading. The pmuy.gov.in site showed 'under maintenance' during research, so the apply link is unverified.",
+      "rules": [
+        { "field": "gender", "op": "=", "value": "female" },
+        { "field": "age", "op": ">=", "value": "18" },
+        { "field": "has_lpg", "op": "=", "value": "no" }
+      ],
+      "documents": ["Simplified KYC form", "Proof of identity", "Proof of address", "Proof of family composition (ration card or state document)", "Aadhaar of applicant and adult family members", "Bank account number and IFSC", "Undertaking that no exclusion applies"],
+      "notes": [
+        "Household must fall in a listed group (for example SC/ST, PMAY-G beneficiary, Antyodaya, most backward classes, SECC-listed or the 14-point poor household list)"
+      ]
+    },
+    {
+      "id": "atal_pension_yojana",
+      "name": "Atal Pension Yojana (APY)",
+      "level": "Central",
+      "category": "Pension",
+      "benefit": "Guaranteed minimum monthly pension of Rs 1,000 to Rs 5,000 (chosen at enrolment) from age 60, with the same pension to the spouse and the corpus to the nominee.",
+      "apply_url": "https://pfrda.org.in/web/pfrda/schemes/atal-pension-yojana-apy",
+      "source_url": "https://pfrda.org.in/web/pfrda/schemes/atal-pension-yojana-apy",
+      "verified_note": "Age 18 to 40, bank account and the income tax exclusion are confirmed on myScheme. Neither official page gives a formal document list.",
+      "rules": [
+        { "field": "age", "op": ">=", "value": "18" },
+        { "field": "age", "op": "<=", "value": "40" },
+        { "field": "has_bank_account", "op": "=", "value": "yes" },
+        { "field": "self_pays_income_tax", "op": "=", "value": "no" }
+      ],
+      "documents": ["APY registration form", "Savings bank or post office account", "Aadhaar-based KYC"],
+      "notes": [
+        "Not open to anyone who is or has been an income tax payer (applies from 1 October 2022)"
+      ]
+    },
+    {
+      "id": "pmay_g",
+      "name": "PM Awas Yojana - Gramin (PMAY-G)",
+      "level": "Central",
+      "category": "Housing",
+      "benefit": "Financial assistance for building a pucca house with basic amenities (Rs 1.20 lakh in plain areas), plus toilet support and 95 days of MGNREGA work.",
+      "apply_url": "https://www.myscheme.gov.in/schemes/pmay-g",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2074713",
+      "verified_note": "Criteria come from a PIB release. Its exclusion list looks incomplete. Selection is by the SECC 2011 / Awaas+ list and Gram Sabha verification, not by a BPL flag.",
+      "rules": [
+        { "field": "area", "op": "=", "value": "rural" },
+        { "field": "has_pucca_house", "op": "=", "value": "no" },
+        { "field": "has_bank_account", "op": "=", "value": "yes" },
+        { "field": "family_pays_income_tax", "op": "=", "value": "no" }
+      ],
+      "documents": ["Aadhaar (for payments and face authentication)", "Bank or post office account"],
+      "notes": [
+        "Your household must be on the Awaas+ / SECC list verified by the Gram Sabha",
+        "Not eligible with household income above Rs 15,000 per month, a Kisan Credit Card limit of Rs 50,000 or more, a government employee in the family, a refrigerator, a landline phone or more than 2.5 acres of irrigated land"
+      ]
+    },
+    {
+      "id": "sukanya_samriddhi_yojana",
+      "name": "Sukanya Samriddhi Yojana",
+      "level": "Central",
+      "category": "Banking and Insurance",
+      "benefit": "Small-savings account for a girl child's education and marriage with deposits from Rs 250 up to Rs 1,50,000 per year, interest on the balance, maturity 21 years after opening.",
+      "apply_url": "https://www.myscheme.gov.in/schemes/ssy",
+      "source_url": "https://IndiaPost.gov.in/VAS/DOP_PDFFiles/Savings%20Bank/Sukanya%20Samriddhi%20Account%20Scheme%202019%20English.pdf",
+      "verified_note": "Rules come from the India Post 2019 scheme document. The girl must not have turned 10 on the opening date. The interest rate changes every quarter and is not shown here.",
+      "rules": [
+        { "field": "girl_child_under_10", "op": "=", "value": "yes" }
+      ],
+      "documents": ["Account opening form", "Girl child's birth certificate", "Guardian's identity documents (Aadhaar, PAN)"],
+      "notes": [
+        "One account per girl child; at most two girls per family (more only for twins or triplets)",
+        "The girl and the guardian must be resident Indian citizens; a parent or guardian opens the account"
+      ]
+    },
+    {
+      "id": "ladki_bahin",
+      "name": "Mukhyamantri Majhi Ladki Bahin Yojana",
+      "level": "Maharashtra",
+      "category": "Women and Child",
+      "benefit": "Rs 1,500 per month in financial assistance, paid by direct bank transfer to eligible women.",
+      "apply_url": "https://ladakibahin.maharashtra.gov.in/",
+      "source_url": "https://myscheme.gov.in/schemes/mmlby",
+      "verified_note": "Criteria come from the myScheme page (undated copy). A July 2026 news report says a verification drive removed about 92 lakh beneficiaries by applying these existing rules, with no new rules reported. The official site could not be fetched, so the apply link is unverified.",
+      "rules": [
+        { "field": "in_maharashtra", "op": "=", "value": "yes" },
+        { "field": "gender", "op": "=", "value": "female" },
+        { "field": "age", "op": ">=", "value": "21" },
+        { "field": "age", "op": "<=", "value": "65" },
+        { "field": "income", "op": "<=", "value": "250000" },
+        { "field": "has_bank_account", "op": "=", "value": "yes" },
+        { "field": "family_pays_income_tax", "op": "=", "value": "no" },
+        { "field": "govt_employee_family", "op": "=", "value": "no" },
+        { "field": "has_four_wheeler", "op": "=", "value": "no" }
+      ],
+      "documents": ["Applicant photograph", "Aadhaar card", "Domicile certificate (or ration card, voter ID, birth certificate or school leaving certificate issued 15+ years ago)", "Income certificate (not needed with a yellow or orange ration card)", "Marriage certificate (if not on ration card)", "Aadhaar-linked bank account details", "Affirmation letter"],
+      "notes": [
+        "Not eligible if you already get Rs 1,500 or more per month under another government scheme",
+        "Not eligible if a family member is a present or former MP or MLA, or holds a board or corporation post",
+        "Only one unmarried woman per family is eligible",
+        "e-KYC verification is required to keep receiving payments"
+      ]
+    },
+    {
+      "id": "mjpjay",
+      "name": "Mahatma Jyotirao Phule Jan Arogya Yojana (MJPJAY)",
+      "level": "Maharashtra",
+      "category": "Health",
+      "benefit": "Cashless hospitalisation cover of up to Rs 1,50,000 per family per policy year (Rs 2,50,000 for renal transplant) at empanelled hospitals.",
+      "apply_url": "https://www.myscheme.gov.in/schemes/mjpjay",
+      "source_url": "https://www.myscheme.gov.in/schemes/mjpjay",
+      "verified_note": "Eligibility is group-based. Other sources say the cover was raised to Rs 5 lakh under the combined PM-JAY scheme; that was not verified here.",
+      "rules": [
+        { "field": "in_maharashtra", "op": "=", "value": "yes" },
+        { "field": "ration_card", "op": "IN", "value": "yellow,orange,antyodaya" }
+      ],
+      "documents": ["Valid ration card", "Photo ID", "7/12 extract or revenue officer certificate (white-card farmer families in the listed districts)"],
+      "notes": [
+        "Orange ration card holders need family income up to Rs 1,00,000",
+        "Annapurna ration cards also qualify",
+        "White-card farmer families in 14 listed districts (Aurangabad, Jalna, Beed, Parbhani, Hingoli, Latur, Nanded, Osmanabad, Amravati, Akola, Buldhana, Washim, Yavatmal, Wardha) also qualify",
+        "Also open to orphanage children, ashram school students, old age home residents, approved journalists and registered construction workers"
+      ]
+    },
+    {
+      "id": "shravan_bal_pension",
+      "name": "Shravan Bal Seva Rajya Nivrutti Vetan Yojana",
+      "level": "Maharashtra",
+      "category": "Pension",
+      "benefit": "Monthly old age pension for destitute persons aged 65 or above (Rs 600 as stated on the district government page; the amount may have been revised).",
+      "apply_url": "https://sjsa.maharashtra.gov.in/mr/scheme-category/special-assistance",
+      "source_url": "https://pune.gov.in/?p=23813",
+      "verified_note": "No myScheme page was found, so this uses the Pune district government page. Non-BPL applicants need family income below Rs 21,000; BPL-listed applicants have no income cap. The document list was not readable and the apply link is unverified.",
+      "rules": [
+        { "field": "in_maharashtra", "op": "=", "value": "yes" },
+        { "field": "age", "op": ">=", "value": "65" },
+        { "field": "is_bpl", "op": "=", "value": "yes", "grp": 1 },
+        { "field": "income", "op": "<=", "value": "21000", "grp": 1 }
+      ],
+      "documents": [],
+      "notes": [
+        "You must be destitute",
+        "Apply at the Collector, Tahsildar or Talathi office, which will tell you the current document list"
+      ]
+    },
+    {
+      "id": "sanjay_gandhi_niradhar",
+      "name": "Sanjay Gandhi Niradhar Anudan Yojana",
+      "level": "Maharashtra",
+      "category": "Social Welfare",
+      "benefit": "Monthly assistance for destitute persons (Rs 600 for one beneficiary, Rs 900 for a family with two or more, as stated on the district government page; amounts may have been revised).",
+      "apply_url": "https://sjsa.maharashtra.gov.in/mr/scheme-category/special-assistance",
+      "source_url": "https://pune.gov.in/?p=23804",
+      "verified_note": "No myScheme page was found, so this uses the Pune district government page. 'Below 65 years' is read as age 64 or less. The document list was not readable and the apply link is unverified.",
+      "rules": [
+        { "field": "in_maharashtra", "op": "=", "value": "yes" },
+        { "field": "age", "op": "<=", "value": "64" },
+        { "field": "income", "op": "<=", "value": "21000" },
+        { "field": "vulnerability", "op": "IN", "value": "disability,critical_illness,destitute_widow,destitute_divorced,orphan" }
+      ],
+      "documents": [],
+      "notes": [
+        "Open to orphans, persons with a disability, persons with critical illness (TB, cancer, AIDS, leprosy), destitute widows, destitute divorced women and similar groups",
+        "People aged 65 or above are covered by the Shravan Bal scheme instead"
+      ]
+    },
+    {
+      "id": "shahu_maharaj_fee_scholarship",
+      "name": "Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Yojana (EBC)",
+      "level": "Maharashtra",
+      "category": "Education",
+      "benefit": "Reimbursement of tuition and exam fees: 50% for male students and 100% for female students, paid to the student's Aadhaar-linked bank account.",
+      "apply_url": "https://mahadbt.maharashtra.gov.in/",
+      "source_url": "https://mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51A7F4D327BDEB7125DE0BA4AE1C51180C272281017EBEF6F7C",
+      "verified_note": "Criteria cover the technical and professional course version on MahaDBT. Other departments run similarly named versions that were not checked.",
+      "rules": [
+        { "field": "in_maharashtra", "op": "=", "value": "yes" },
+        { "field": "occupation", "op": "=", "value": "student" },
+        { "field": "income", "op": "<=", "value": "800000" },
+        { "field": "has_bank_account", "op": "=", "value": "yes" }
+      ],
+      "documents": ["10th (SSC) and later marksheets", "Maharashtra domicile certificate", "Previous year family income certificate", "Undertaking of no more than 2 beneficiaries in the family", "CAP-related document"],
+      "notes": [
+        "Admission must be through the Centralized Admission Process (CAP), not to a deemed or private university",
+        "Not available if you already get another scholarship or stipend",
+        "Attendance must be at least 50% in the previous semester; a gap of 2 or more years in the course disqualifies"
+      ]
+    },
+    {
+      "id": "ramai_awas_gharkul",
+      "name": "Ramai Awas (Gharkul) Scheme for SC and Nav-Buddha",
+      "level": "Maharashtra",
+      "category": "Housing",
+      "benefit": "Housing assistance of Rs 1,00,000 (rural), Rs 1,50,000 (municipal area) or Rs 2,00,000 (municipal corporation area).",
+      "apply_url": "https://sjsa.maharashtra.gov.in/",
+      "source_url": "https://www.publicservicesmap.in/schemes/ramai-awas-gharkul-scheme-for-sc-nav-buddha-urban-and-rural--rassnb?lang=en",
+      "verified_note": "The myScheme page failed to load, so this reads a third-party mirror that says it republishes myScheme. Re-check on myScheme. The income limit varies by area, so the highest limit is used here. Nav-Buddha applicants are treated as SC.",
+      "rules": [
+        { "field": "in_maharashtra", "op": "=", "value": "yes" },
+        { "field": "category", "op": "=", "value": "SC" },
+        { "field": "years_in_maharashtra", "op": ">=", "value": "15" },
+        { "field": "owns_land", "op": "=", "value": "yes" },
+        { "field": "income", "op": "<=", "value": "200000" }
+      ],
+      "documents": ["Residential / domicile certificate", "Caste certificate", "Aadhaar card", "Address proof", "Identity card", "Passport-size photo"],
+      "notes": [
+        "Family income limit depends on area: Rs 1 lakh (rural), Rs 1.5 lakh (municipal area), Rs 2 lakh (municipal corporation)",
+        "Only one beneficiary per family, and not if you already got a government housing benefit"
+      ]
+    },
+    {
+      "id": "pmjjby",
+      "name": "PM Jeevan Jyoti Bima Yojana (PMJJBY)",
+      "level": "Central",
+      "category": "Banking and Insurance",
+      "benefit": "Renewable one-year life insurance cover of Rs 2 lakh for death from any cause, for an annual premium of Rs 436 auto-debited from the bank account.",
+      "apply_url": "https://financialservices.gov.in/node/3465",
+      "source_url": "https://financialservices.gov.in/node/3465",
+      "verified_note": "Age 18 to 50 and a bank account are confirmed on myScheme. No required documents were listed; enrolment is through the bank.",
+      "rules": [
+        { "field": "age", "op": ">=", "value": "18" },
+        { "field": "age", "op": "<=", "value": "50" },
+        { "field": "has_bank_account", "op": "=", "value": "yes" }
+      ],
+      "documents": [],
+      "notes": [
+        "Enrol through your bank, usually with a consent and auto-debit form"
+      ]
+    },
+    {
+      "id": "pmsby",
+      "name": "PM Suraksha Bima Yojana (PMSBY)",
+      "level": "Central",
+      "category": "Banking and Insurance",
+      "benefit": "Renewable one-year accident insurance: Rs 2 lakh on accidental death or total disability and Rs 1 lakh on partial disability, for Rs 20 per year.",
+      "apply_url": "https://financialservices.gov.in/node/3464",
+      "source_url": "https://financialservices.gov.in/node/3464",
+      "verified_note": "Criteria come from the Department of Financial Services page; the myScheme page had no answers. No required documents were listed.",
+      "rules": [
+        { "field": "age", "op": ">=", "value": "18" },
+        { "field": "age", "op": "<=", "value": "70" },
+        { "field": "has_bank_account", "op": "=", "value": "yes" }
+      ],
+      "documents": [],
+      "notes": [
+        "Enrol through your bank and consent to the yearly auto-debit"
+      ]
+    },
+    {
+      "id": "ignoaps",
+      "name": "Indira Gandhi National Old Age Pension Scheme (NSAP)",
+      "level": "Central",
+      "category": "Pension",
+      "benefit": "Central monthly pension of Rs 200 for ages 60 to 79 and Rs 500 from age 80, for people below the poverty line. States may add their own amount.",
+      "apply_url": "https://www.myscheme.gov.in/schemes/nsap-ignoaps",
+      "source_url": "https://www.myscheme.gov.in/schemes/nsap-ignoaps",
+      "verified_note": "The myScheme page says BPL and 60 years or above. The Maharashtra top-up and the state BPL definition were not verified. The document list on myScheme was empty.",
+      "rules": [
+        { "field": "age", "op": ">=", "value": "60" },
+        { "field": "is_bpl", "op": "=", "value": "yes" }
+      ],
+      "documents": [],
+      "notes": [
+        "In Maharashtra this is usually paid together with the state's Shravan Bal pension; ask the Tahsildar or Talathi office"
+      ]
+    },
+    {
+      "id": "pmmvy",
+      "name": "PM Matru Vandana Yojana (PMMVY)",
+      "level": "Central",
+      "category": "Women and Child",
+      "benefit": "Cash maternity benefit of Rs 5,000 in instalments for the first living child, and Rs 6,000 for a second child if it is a girl.",
+      "apply_url": "https://myscheme.gov.in/schemes/pmmvy",
+      "source_url": "https://myscheme.gov.in/schemes/pmmvy",
+      "verified_note": "The myScheme page lists several alternative eligible groups and its wording conflicts with other official summaries, so no income or category rule is applied here.",
+      "rules": [
+        { "field": "gender", "op": "=", "value": "female" },
+        { "field": "age", "op": ">=", "value": "19" },
+        { "field": "pregnant_or_new_mother", "op": "=", "value": "yes" },
+        { "field": "has_bank_account", "op": "=", "value": "yes" }
+      ],
+      "documents": ["Aadhaar card", "Aadhaar-linked bank or post office account", "Proof of eligibility", "MCP / RCH card", "Child birth certificate", "Child immunisation details"],
+      "notes": [
+        "Not for women in regular central or state government or PSU jobs, or already receiving similar benefits under another law",
+        "Apply within 270 days of the child's birth (per the myScheme page)"
+      ]
+    },
+    {
+      "id": "pms_sc",
+      "name": "Post-Matric Scholarship for Scheduled Caste Students",
+      "level": "Central",
+      "category": "Education",
+      "benefit": "Monthly maintenance allowance (Rs 380 to Rs 1,200 for hostellers, Rs 230 to Rs 550 for day scholars) plus compulsory fees and other allowances.",
+      "apply_url": "https://scholarships.gov.in",
+      "source_url": "https://transformingindia.mygov.in/scheme/post-matric-scholarship-for-scheduled-caste-students/",
+      "verified_note": "Uses the MyGov central scheme page (parental income cap Rs 2,50,000). A news report says the cap may be raised to Rs 4.5 lakh; that is proposed and not used here. Check for a notified change.",
+      "rules": [
+        { "field": "occupation", "op": "=", "value": "student" },
+        { "field": "category", "op": "=", "value": "SC" },
+        { "field": "income", "op": "<=", "value": "250000" }
+      ],
+      "documents": [],
+      "notes": [
+        "You must study a recognised post-matric course and not hold another scholarship or stipend",
+        "State versions list Aadhaar, caste and income certificates, marksheets and bank details"
+      ]
+    },
+    {
+      "id": "pmmy",
+      "name": "PM MUDRA Yojana (PMMY)",
+      "level": "Central",
+      "category": "Business",
+      "benefit": "Collateral-free loans for small non-farm businesses: Shishu (up to Rs 50,000), Kishor (up to Rs 5 lakh), Tarun (up to Rs 10 lakh) and Tarun Plus (up to Rs 20 lakh).",
+      "apply_url": "https://myscheme.gov.in/schemes/pmmy",
+      "source_url": "https://myscheme.gov.in/schemes/pmmy",
+      "verified_note": "The myScheme page states no age, income, caste or gender rule. Documents listed are for Shishu loans. The Tarun Plus limit comes from a PIB document and should be re-checked.",
+      "rules": [
+        { "field": "business_plan", "op": "=", "value": "yes" }
+      ],
+      "documents": ["Proof of identity", "Proof of residence", "Two recent photographs", "Quotation for machinery or items to be bought", "Supplier details", "Business licence or registration documents (if any)"],
+      "notes": [
+        "For non-farm, non-corporate income-generating businesses only",
+        "Not available to loan defaulters with an unsatisfactory credit record"
+      ]
+    }
+  ]
+}

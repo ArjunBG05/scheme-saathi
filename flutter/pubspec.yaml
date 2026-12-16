@@ -1,0 +1,23 @@
+# FILE: pubspec.yaml  (REPLACE the pubspec.yaml that "flutter create" made, in the project root)
+name: scheme_saathi
+description: Scheme Saathi - find the government schemes you qualify for, in Marathi, Hindi or English.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  supabase_flutter: ^2.10.0   # stay on 2.x
+  speech_to_text: ^7.0.0
+  url_launcher: ^6.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
